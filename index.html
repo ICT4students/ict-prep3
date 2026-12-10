@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ICT with Eng: Bishoy Nabil | Prep.3 Official Portal</title>
+  <style>
+    :root {
+      --primary: #800020;
+      --primary-dark: #4d0013;
+      --primary-light: #a31538;
+      --bg: #f6f2f3;
+      --card: #ffffff;
+      --text: #222222;
+      --muted: #555555;
+      --ok-bg: #eef9f1;
+      --ok-border: #28a745;
+      --err-bg: #fdf1f2;
+      --err-border: #dc3545;
+    }
+    * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; }
+
+    /* Top Brand Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #fff;
+      padding: 24px 16px 20px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .hero h1 { margin: 0 0 6px; font-size: 24px; letter-spacing: 0.4px; }
+    .hero p { margin: 0 0 16px; opacity: 0.92; font-size: 14.5px; }
+
+    /* Main Mode Switcher (Homework vs Revision) */
+    .main-nav {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      max-width: 680px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+    }
+    .nav-mode-btn {
+      flex: 1;
+      min-width: 240px;
+      padding: 12px 18px;
+      border-radius: 10px;
+      border: 2px solid rgba(255,255,255,0.35);
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .nav-mode-btn:hover { background: rgba(255,255,255,0.22); }
+    .nav-mode-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      border-color: #ffffff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+
+    .container { max-width: 880px; margin: 22px auto; padding: 0 16px 50px; }
+    .panel { background: var(--card); border-radius: 12px; padding: 24px; box-shadow: 0 4px 18px rgba(0,0,0,0.07); }
+
+    /* Homework Portal Styles */
+    .hw-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 2px solid #f0e4e7;
+    }
+    .timer-box {
+      background: var(--primary);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 17px;
+      display: none;
+      direction: ltr;
+    }
+    .form-group { margin-bottom: 18px; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 15px; }
+    input[type="text"], select, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1.5px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+      background: #fff;
+    }
+    select { font-weight: 600; color: var(--primary); border-color: #c9a3ac; cursor: pointer; }
+    textarea.code-box { font-family: 'Consolas', monospace; background: #1e1e1e; color: #dcdcdc; min-height: 95px; }
+    .btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 14px 26px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+    }
+    .btn:hover { opacity: 0.92; }
+    .info-banner {
+      background: #f3e6e9;
+      color: var(--primary);
+      border: 1px solid #d9b8c0;
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      font-size: 14px;
+    }
+    .option {
+      display: block;
+      padding: 9px 12px;
+      margin: 6px 0;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .option:hover { background: #f3e6e9; }
+
+    /* Homework Result & Review */
+    .score-header { text-align: center; margin-bottom: 24px; padding-bottom: 18px; border-bottom: 2px solid #eee; }
+    .score-circle {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: bold;
+      margin: 0 auto 14px;
+    }
+    .rev-card { border-radius: 8px; padding: 14px 16px; margin-bottom: 12px; border: 1px solid #ddd; border-left-width: 6px; }
+    .rev-correct { background: #f1f9f3; border-color: #c3e6cb; border-left-color: #28a745; }
+    .rev-wrong { background: #fdf2f2; border-color: #f5c6cb; border-left-color: #dc3545; }
+    .badge-ok { color: #155724; font-weight: bold; }
+    .badge-err { color: #721c24; font-weight: bold; }
+
+    /* Revision Portal Styles */
+    .stats-bar {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .stat-pill {
+      background: #f3e6e9;
+      color: var(--primary);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 13.5px;
+      font-weight: 700;
+      border: 1px solid #dec3ca;
+    }
+    .controls-card {
+      background: var(--card);
+      padding: 16px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      margin-bottom: 20px;
+      position: sticky;
+      top: 10px;
+      z-index: 100;
+      border-top: 4px solid var(--primary);
+    }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .tab-btn {
+      flex: 1;
+      min-width: 140px;
+      padding: 10px 14px;
+      border: 1.5px solid #d8c2c7;
+      background: #fff;
+      color: var(--primary);
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 14px;
+    }
+    .tab-btn.active, .tab-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .filter-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .search-input { flex: 1; min-width: 200px; padding: 10px 14px; border: 1.5px solid #ccc; border-radius: 8px; font-size: 14px; }
+    .action-btn {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 13.5px;
+      background: #f0e4e7;
+      color: var(--primary);
+    }
+    .action-btn:hover { background: #e4cfd4; }
+
+    /* Shared Question Card */
+    .q-card {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      border: 1px solid #eadce0;
+      border-left: 5px solid var(--primary);
+    }
+    .q-card.correct { background: var(--ok-bg); border-left-color: var(--ok-border); }
+    .q-card.wrong { background: var(--err-bg); border-left-color: var(--err-border); }
+    .q-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+    .q-num {
+      background: var(--primary);
+      color: #fff;
+      padding: 2px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+    .q-text { font-weight: 600; font-size: 15.5px; flex: 1; white-space: pre-line; }
+    pre.code-snippet {
+      background: #1e1e1e;
+      color: #e6e6e6;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-family: 'Consolas', monospace;
+      font-size: 14px;
+      overflow-x: auto;
+      margin: 10px 0;
+      direction: ltr;
+      text-align: left;
+    }
+    .options-grid { display: grid; gap: 8px; margin-top: 12px; }
+    .opt-btn {
+      text-align: left;
+      padding: 10px 14px;
+      border: 1.5px solid #dcdcdc;
+      border-radius: 8px;
+      background: #fff;
+      cursor: pointer;
+      font-size: 14.5px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .opt-btn:hover:not(:disabled) { background: #f8edf0; border-color: var(--primary); }
+    .opt-btn:disabled { cursor: default; }
+    .opt-btn.opt-correct { background: #d4edda; border-color: #28a745; color: #155724; font-weight: bold; }
+    .opt-btn.opt-wrong { background: #f8d7da; border-color: #dc3545; color: #721c24; text-decoration: line-through; }
+
+    .feedback-box { margin-top: 12px; padding: 10px 14px; border-radius: 8px; font-size: 14px; display: none; }
+    .feedback-box.show { display: block; }
+    .fb-ok { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+    .fb-err { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+
+    .essay-toggle {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    .model-answer {
+      display: none;
+      margin-top: 12px;
+      padding: 14px;
+      background: #f9f3f5;
+      border: 1px solid #dec3ca;
+      border-radius: 8px;
+      font-size: 14.5px;
+      white-space: pre-line;
+    }
+    .model-answer.show { display: block; }
+
+    .hidden { display: none !important; }
+    footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 30px; }
+  </style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>ICT with Eng: Bishoy Nabil — Prep.3 Official Portal</h1>
+  <p>First Term • Online Homework (9 Lessons) & Interactive Weekly Assessments (130 Qs)</p>
+  <div class="main-nav">
+    <button class="nav-mode-btn active" id="navHwBtn" onclick="switchPortalMode('homework')">📘 بوابة الواجبات المنزلية (9 دروس)</button>
+    <button class="nav-mode-btn" id="navRevBtn" onclick="switchPortalMode('revision')">🎯 التقييمات الأسبوعية والمراجعة (130 سؤال)</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ==================== PORTAL 1: HOMEWORK ==================== -->
+  <div id="portal-homework" class="panel">
+    <div class="hw-header-bar">
+      <div>
+        <strong style="color:var(--primary); font-size:17px;">Student Homework Portal</strong><br>
+        <small id="hwSubTitle" style="color:#666;">اختر الدرس وابدأ الحل (مدة الواجب 3 ساعات)</small>
+      </div>
+      <div class="timer-box" id="timerBox">⏱️ 03:00:00</div>
+    </div>
+
+    <div id="hwStartScreen">
+      <div class="info-banner">
+        ℹ️ <strong>تعليمات الواجب:</strong> اختر الدرس المطلوب من القائمة، واكتب اسمك الثلاثي. يتكون الواجب من 30 سؤالاً (تظهر درجتك ومراجعة إجاباتك من 20 درجة فور الإرسال وتُحفظ في سجل Eng: Bishoy Nabil).
+      </div>
+
+      <div class="form-group">
+        <label>Select Lesson (اختر الدرس المطلوب)</label>
+        <select id="lessonSelect">
+          <option value="1">Lesson 1: Problem Solving & Computational Thinking</option>
+          <option value="2">Lesson 2: Flowcharts</option>
+          <option value="3">Lesson 3: Algorithms & Types of Algorithms</option>
+          <option value="4">Lesson 4: Introduction to Artificial Intelligence (AI)</option>
+          <option value="5">Lesson 5: Machine Learning & Training Models</option>
+          <option value="6">Lesson 6: Generative AI & Large Language Models</option>
+          <option value="7">Lesson 7: Information Verification & Digital Credibility</option>
+          <option value="8">Lesson 8: AI Ethics & Bias</option>
+          <option value="9">Lesson 9: Cybersecurity & Protecting Digital Identity</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Student Full Name (اسم الطالب ثلاثي)</label>
+        <input type="text" id="studentName" placeholder="اكتب اسمك الثلاثي هنا...">
+      </div>
+
+      <button class="btn" onclick="startHomework()">ابدأ الواجب الآن (Start Homework)</button>
+    </div>
+
+    <div id="hwExamScreen" class="hidden">
+      <div id="hwQuestionsContainer"></div>
+      <button class="btn" id="submitBtn" onclick="finishHomework()">إرسال الواجب وعرض الدرجة والمراجعة (Submit Homework)</button>
+    </div>
+
+    <div id="hwResultScreen" class="hidden">
+      <div class="score-header">
+        <div class="score-circle" id="finalScore">0 / 20</div>
+        <h2>تم تسليم الواجب بنجاح!</h2>
+        <p id="resultDetails"></p>
+      </div>
+      <div id="hwReviewContainer"></div>
+    </div>
+  </div>
+
+  <!-- ==================== PORTAL 2: WEEKLY ASSESSMENTS REVISION ==================== -->
+  <div id="portal-revision" class="hidden">
+    <div class="controls-card">
+      <div class="stats-bar">
+        <span class="stat-pill" id="scorePill">🎯 Score: 0 / 53</span>
+        <span class="stat-pill" id="mistakesPill">❌ Mistakes: 0</span>
+        <span class="stat-pill">📚 15 T/F • 38 MCQ • 77 Essay</span>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchRevTab('tf', this)">1. True or False (15)</button>
+        <button class="tab-btn" onclick="switchRevTab('mcq', this)">2. Multiple Choice (38)</button>
+        <button class="tab-btn" onclick="switchRevTab('essay', this)">3. Essay & Code (77)</button>
+      </div>
+      <div class="filter-row">
+        <input type="text" id="searchInput" class="search-input" placeholder="🔍 ابحث عن سؤال أو كلمة برمجية (مثل: append, try, float, linear)..." onkeyup="filterRevQuestions()">
+        <button class="action-btn" id="mistakesFilterBtn" onclick="toggleMistakesOnly()">عرض أخطائي فقط (0)</button>
+        <button class="action-btn" onclick="resetRevProgress()">🔄 إعادة التصفير</button>
+      </div>
+    </div>
+
+    <div id="section-tf"></div>
+    <div id="section-mcq" class="hidden"></div>
+    <div id="section-essay" class="hidden"></div>
+  </div>
+
+  <footer>
+    Prepared by <strong>Eng: Bishoy Nabil</strong> • ICT Prep.3 Official Student Platform
+  </footer>
+</div>
+
+<script>
+  const API_URL = "https://script.google.com/macros/s/AKfycbyrX-V9UzJ46iDQ-rlz8eDSKBn4wqGUXUJ1DsXaOhOitXfF4udH6M_LlhunqlqE8Nv6/exec";
+
+  function switchPortalMode(mode) {
+    const isHw = (mode === 'homework');
+    document.getElementById('portal-homework').classList.toggle('hidden', !isHw);
+    document.getElementById('portal-revision').classList.toggle('hidden', isHw);
+    document.getElementById('navHwBtn').classList.toggle('active', isHw);
+    document.getElementById('navRevBtn').classList.toggle('active', !isHw);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ================= DATA: 9 HOMEWORK LESSONS ================= */
+  const LESSONS = {
+    "1": {
+      title: "Lesson 1: Problem Solving & Computational Thinking",
+      tf: [
+        { q: "Problem-solving is simply writing code without understanding the problem.", ans: "False" },
+        { q: "Computational thinking helps solve problems logically, like a computer scientist.", ans: "True" },
+        { q: "Decomposition means breaking down a complex problem into smaller parts.", ans: "True" },
+        { q: "Pattern recognition involves ignoring similarities between problems.", ans: "False" },
+        { q: "Abstraction focuses only on the most important details of a problem.", ans: "True" },
+        { q: "An algorithm is a random set of guesses to solve a task.", ans: "False" },
+        { q: "Defining the problem is the last step in problem-solving.", ans: "False" },
+        { q: "Output represents the final result produced after processing the inputs.", ans: "True" },
+        { q: "Using int(input()) converts user text input into an integer.", ans: "True" },
+        { q: "A ValueError occurs when the user enters letters instead of numbers for int().", ans: "True" }
+      ],
+      mcq: [
+        { q: "Which pillar of computational thinking breaks a big problem into smaller parts?", opts: ["Abstraction", "Decomposition", "Algorithm", "Output"], ans: "Decomposition" },
+        { q: "Focusing on essential details while hiding unnecessary information is called:", opts: ["Pattern Recognition", "Decomposition", "Abstraction", "Coding"], ans: "Abstraction" },
+        { q: "Looking for similarities and trends among problems is known as:", opts: ["Pattern Recognition", "Abstraction", "Input", "Debugging"], ans: "Pattern Recognition" },
+        { q: "A step-by-step set of instructions to solve a problem is a(n):", opts: ["Error", "Variable", "Algorithm", "Output"], ans: "Algorithm" },
+        { q: "What is the FIRST step in solving any problem?", opts: ["Writing the code", "Testing the program", "Defining the problem", "Designing the output"], ans: "Defining the problem" },
+        { q: "In the 'Adding Two Numbers' example, the two numbers entered by the user are:", opts: ["Outputs", "Inputs", "Errors", "Algorithms"], ans: "Inputs" },
+        { q: "Which Python function is used to receive data from the user via keyboard?", opts: ["print()", "int()", "input()", "sum()"], ans: "input()" },
+        { q: "If a user enters 'abc' into int(input()), Python raises a:", opts: ["SyntaxError", "ValueError", "NameError", "TypeError"], ans: "ValueError" },
+        { q: "Checking the program with different values to ensure accuracy is called:", opts: ["Decomposition", "Program Testing", "Abstraction", "Input"], ans: "Program Testing" },
+        { q: "Which of the following is NOT one of the four pillars of computational thinking?", opts: ["Decomposition", "Pattern Recognition", "Abstraction", "Guessing"], ans: "Guessing" }
+      ],
+      essay: [
+        "Define Computational Thinking in your own words.",
+        "List the four main pillars of Computational Thinking.",
+        "Explain the difference between Decomposition and Abstraction.",
+        "Why is Pattern Recognition useful when solving complex problems?",
+        "List the five main steps for solving a problem in order.",
+        "Identify the Inputs, Processing, and Output for a program that calculates the area of a rectangle.",
+        "Why do we use the int() function around input() when reading numbers in Python?",
+        "What causes a ValueError in Python, and how can a user avoid it?",
+        "Write the algorithm (steps) to calculate the average of three numbers.",
+        "Write a simple Python program to read two numbers and print their sum."
+      ]
+    },
+    "2": {
+      title: "Lesson 2: Flowcharts",
+      tf: [
+        { q: "A flowchart is a visual diagram that represents the steps of an algorithm.", ans: "True" },
+        { q: "The rectangle symbol is used to represent Start and End in a flowchart.", ans: "False" },
+        { q: "The parallelogram shape is used for Input and Output operations.", ans: "True" },
+        { q: "The diamond shape represents a decision or condition with Yes/No branches.", ans: "True" },
+        { q: "Flow lines (arrows) show the direction of execution in a flowchart.", ans: "True" },
+        { q: "A flowchart can have multiple Start symbols.", ans: "False" },
+        { q: "Processing steps such as arithmetic calculations are placed inside a rectangle.", ans: "True" },
+        { q: "Flowcharts make it harder to understand and debug complex programs.", ans: "False" },
+        { q: "Standard flowcharts normally flow from top to bottom or left to right.", ans: "True" },
+        { q: "Every decision diamond must have only one exit arrow.", ans: "False" }
+      ],
+      mcq: [
+        { q: "Which symbol is used to represent Start and End in a flowchart?", opts: ["Rectangle", "Oval (Terminal)", "Diamond", "Parallelogram"], ans: "Oval (Terminal)" },
+        { q: "Which flowchart symbol is used for Input and Output?", opts: ["Parallelogram", "Oval", "Diamond", "Circle"], ans: "Parallelogram" },
+        { q: "Mathematical operations and data processing are placed inside a:", opts: ["Diamond", "Oval", "Rectangle", "Parallelogram"], ans: "Rectangle" },
+        { q: "Which symbol represents a decision or comparison (e.g., X > 50)?", opts: ["Rectangle", "Parallelogram", "Diamond", "Oval"], ans: "Diamond" },
+        { q: "What connects the symbols and shows the sequence of steps in a flowchart?", opts: ["Flow lines (Arrows)", "Circles", "Dashed boxes", "Brackets"], ans: "Flow lines (Arrows)" },
+        { q: "How many output arrows usually exit a Decision (Diamond) symbol?", opts: ["One", "Two (Yes/No or True/False)", "Zero", "Four"], ans: "Two (Yes/No or True/False)" },
+        { q: "In a flowchart to find the average of two numbers, 'Read A, B' goes inside a:", opts: ["Rectangle", "Diamond", "Parallelogram", "Oval"], ans: "Parallelogram" },
+        { q: "Which of the following is a benefit of using flowcharts?", opts: ["Slowing down coding", "Visualizing program logic clearly", "Replacing computers", "Hiding errors"], ans: "Visualizing program logic clearly" },
+        { q: "The instruction 'Sum = A + B' should be drawn inside a:", opts: ["Parallelogram", "Oval", "Diamond", "Rectangle"], ans: "Rectangle" },
+        { q: "What is the correct standard direction for drawing flowcharts?", opts: ["Bottom to top", "Right to left", "Top to bottom", "Randomly"], ans: "Top to bottom" }
+      ],
+      essay: [
+        "Define a Flowchart and explain why programmers use it.",
+        "State the function of the Oval (Terminal) symbol in a flowchart.",
+        "Differentiate between the Rectangle and Parallelogram symbols.",
+        "What is the role of the Diamond symbol in a flowchart?",
+        "Mention three advantages of using flowcharts before writing code.",
+        "Mention three rules or guidelines for drawing a valid flowchart.",
+        "Which symbol would you use for each step: (a) Start, (b) Read Radius, (c) Area = 3.14 * R * R, (d) Print Area?",
+        "Write the algorithm steps for a flowchart that checks if a student passed (Score >= 50).",
+        "Explain what happens when a flowchart contains a loop back to an earlier step.",
+        "Write a Python program equivalent to a flowchart that reads a number and prints whether it is Even or Odd."
+      ]
+    },
+    "3": {
+      title: "Lesson 3: Algorithms & Types of Algorithms",
+      tf: [
+        { q: "An algorithm must be finite and stop after a specific number of steps.", ans: "True" },
+        { q: "Sequential algorithms execute steps in a fixed order from first to last.", ans: "True" },
+        { q: "Conditional (branching) algorithms make decisions based on a condition.", ans: "True" },
+        { q: "Iterative (looping) algorithms repeat instructions until a condition is met.", ans: "True" },
+        { q: "Artificial Intelligence algorithms rely solely on fixed manual rules without learning from data.", ans: "False" },
+        { q: "Every step in an algorithm must be clear and unambiguous.", ans: "True" },
+        { q: "A recipe for baking a cake is a real-life example of a sequential algorithm.", ans: "True" },
+        { q: "Using 'if / else' in Python implements a conditional algorithm.", ans: "True" },
+        { q: "Using 'for' or 'while' loops in Python implements an iterative algorithm.", ans: "True" },
+        { q: "AI algorithms can recognize patterns and improve performance over time.", ans: "True" }
+      ],
+      mcq: [
+        { q: "Which type of algorithm executes instructions one after another in order?", opts: ["Iterative", "Conditional", "Sequential", "Random"], ans: "Sequential" },
+        { q: "An algorithm that chooses between two paths based on a condition is:", opts: ["Sequential", "Conditional (Branching)", "Linear", "Static"], ans: "Conditional (Branching)" },
+        { q: "Repeating a block of steps multiple times is the main feature of:", opts: ["Sequential algorithms", "Iterative (Looping) algorithms", "Input steps", "Termination"], ans: "Iterative (Looping) algorithms" },
+        { q: "Which property ensures an algorithm does not run forever?", opts: ["Ambiguity", "Finiteness", "Complexity", "Randomness"], ans: "Finiteness" },
+        { q: "Checking if a password is correct before logging in is an example of:", opts: ["Conditional algorithm", "Sequential algorithm", "Sorting error", "Hardware failure"], ans: "Conditional algorithm" },
+        { q: "Printing numbers from 1 to 100 using a loop is an example of:", opts: ["Sequential algorithm", "Conditional algorithm", "Iterative algorithm", "Syntax error"], ans: "Iterative algorithm" },
+        { q: "How do Artificial Intelligence algorithms differ from traditional algorithms?", opts: ["They cannot use computers", "They learn patterns from data and adapt", "They never need inputs", "They have no outputs"], ans: "They learn patterns from data and adapt" },
+        { q: "Which Python keyword is used to create a conditional branch?", opts: ["print", "if", "def", "import"], ans: "if" },
+        { q: "Which characteristic means every step in an algorithm has only one clear meaning?", opts: ["Definiteness (Clarity)", "Finiteness", "Input", "Output"], ans: "Definiteness (Clarity)" },
+        { q: "Recommendation systems on YouTube or Netflix rely mainly on:", opts: ["Manual sequential lists", "AI algorithms", "Syntax errors", "Hardware cables"], ans: "AI algorithms" }
+      ],
+      essay: [
+        "Define an Algorithm and list its four essential characteristics.",
+        "Explain what a Sequential Algorithm is and give one real-life example.",
+        "Explain what a Conditional (Branching) Algorithm is and give an example.",
+        "Explain what an Iterative (Looping) Algorithm is and give an example.",
+        "Compare traditional programming algorithms with Artificial Intelligence algorithms.",
+        "Why is 'Finiteness' a critical requirement for any valid algorithm?",
+        "Identify the algorithm type used in: (a) Calculating total price of 3 items, (b) Checking if temperature > 30, (c) Sending emails to 500 subscribers.",
+        "Write a simple algorithm to find the largest of two numbers A and B.",
+        "Write a Python code snippet using a loop to print numbers from 1 to 5.",
+        "Mention two real-world applications that rely on AI algorithms."
+      ]
+    },
+    "4": {
+      title: "Lesson 4: Introduction to Artificial Intelligence (AI)",
+      tf: [
+        { q: "Artificial Intelligence enables machines to simulate human intelligence.", ans: "True" },
+        { q: "Narrow AI is designed to perform a specific task such as voice recognition.", ans: "True" },
+        { q: "General AI currently exists everywhere and surpasses humans in all fields.", ans: "False" },
+        { q: "Machine Learning is a subfield of AI that learns from data.", ans: "True" },
+        { q: "Natural Language Processing (NLP) allows computers to understand human language.", ans: "True" },
+        { q: "Computer Vision enables machines to interpret and analyze images and videos.", ans: "True" },
+        { q: "Virtual assistants like Siri and Alexa use AI technologies.", ans: "True" },
+        { q: "AI has zero applications in healthcare or medical diagnosis.", ans: "False" },
+        { q: "Deep Learning uses artificial neural networks inspired by the human brain.", ans: "True" },
+        { q: "Self-driving cars rely on Computer Vision and sensors to navigate roads.", ans: "True" }
+      ],
+      mcq: [
+        { q: "What does AI stand for?", opts: ["Automated Internet", "Artificial Intelligence", "Advanced Input", "Algorithmic Interface"], ans: "Artificial Intelligence" },
+        { q: "Which type of AI is specialized in performing one specific task?", opts: ["General AI", "Super AI", "Narrow AI (Weak AI)", "Human AI"], ans: "Narrow AI (Weak AI)" },
+        { q: "Which branch of AI helps computers understand and generate human text or speech?", opts: ["Computer Vision", "Natural Language Processing (NLP)", "Robotics Hardware", "Data Storage"], ans: "Natural Language Processing (NLP)" },
+        { q: "Facial recognition on smartphones is an application of:", opts: ["Computer Vision", "Spreadsheet formulas", "Text formatting", "Audio compression"], ans: "Computer Vision" },
+        { q: "Which AI subfield enables systems to learn from data without explicit programming?", opts: ["Machine Learning", "Web Design", "File Management", "Networking"], ans: "Machine Learning" },
+        { q: "Deep Learning is modeled after the structure of:", opts: ["Hard drives", "Human brain neural networks", "Optical cables", "Printers"], ans: "Human brain neural networks" },
+        { q: "Which of the following is an example of Narrow AI?", opts: ["Google Translate", "A human being", "A wooden desk", "A standard calculator"], ans: "Google Translate" },
+        { q: "In healthcare, AI is commonly used to:", opts: ["Replace hospital buildings", "Analyze X-rays and detect diseases early", "Manufacture paper", "Disconnect networks"], ans: "Analyze X-rays and detect diseases early" },
+        { q: "Theoretical AI that matches human cognitive abilities across all tasks is called:", opts: ["Narrow AI", "General AI (AGI)", "Basic AI", "Mini AI"], ans: "General AI (AGI)" },
+        { q: "Chatbots that answer customer questions automatically rely heavily on:", opts: ["NLP", "3D Printing", "BIOS", "RAM"], ans: "NLP" }
+      ],
+      essay: [
+        "Define Artificial Intelligence (AI) in your own words.",
+        "Distinguish between Narrow AI and General AI.",
+        "What is Machine Learning, and how does it relate to AI?",
+        "Explain Natural Language Processing (NLP) with two practical examples.",
+        "Explain Computer Vision with two real-world applications.",
+        "What is Deep Learning, and what is it inspired by?",
+        "Mention three daily-life applications where you interact with AI.",
+        "How does AI contribute to improving healthcare and medicine?",
+        "How do autonomous (self-driving) vehicles use AI to make decisions?",
+        "Why is high-quality data essential for training AI systems?"
+      ]
+    },
+    "5": {
+      title: "Lesson 5: Machine Learning & Training Models",
+      tf: [
+        { q: "Supervised learning trains a model using labeled data (inputs with known outputs).", ans: "True" },
+        { q: "Unsupervised learning works with unlabeled data to discover hidden patterns.", ans: "True" },
+        { q: "Reinforcement learning teaches an agent through rewards and penalties.", ans: "True" },
+        { q: "Spam email filtering is a classic example of classification in Machine Learning.", ans: "True" },
+        { q: "Linear regression is used to predict continuous numerical values like house prices.", ans: "True" },
+        { q: "Training data is used to test the final model after deployment only.", ans: "False" },
+        { q: "Testing data evaluates how well a trained model performs on unseen examples.", ans: "True" },
+        { q: "Overfitting happens when a model memorizes training data and fails on new data.", ans: "True" },
+        { q: "Clustering customers by shopping behavior is an example of unsupervised learning.", ans: "True" },
+        { q: "More diverse and accurate training data generally improves model performance.", ans: "True" }
+      ],
+      mcq: [
+        { q: "Which type of Machine Learning uses labeled datasets with known answers?", opts: ["Unsupervised Learning", "Supervised Learning", "Random Guessing", "Manual Coding"], ans: "Supervised Learning" },
+        { q: "Grouping unlabeled data into similar clusters is called:", opts: ["Classification", "Regression", "Unsupervised Learning (Clustering)", "Supervised Testing"], ans: "Unsupervised Learning (Clustering)" },
+        { q: "Learning by trial and error using rewards and penalties is known as:", opts: ["Reinforcement Learning", "Linear Regression", "Data Cleaning", "Encryption"], ans: "Reinforcement Learning" },
+        { q: "Classifying emails as 'Spam' or 'Not Spam' is an example of:", opts: ["Clustering", "Classification", "Reinforcement", "Hardware setup"], ans: "Classification" },
+        { q: "Predicting tomorrow’s temperature or house price is an example of:", opts: ["Regression", "Clustering", "Syntax checking", "File compression"], ans: "Regression" },
+        { q: "What is the purpose of splitting data into Training and Testing sets?", opts: ["To delete half the data", "To evaluate model accuracy on unseen data", "To slow down training", "To hide errors"], ans: "To evaluate model accuracy on unseen data" },
+        { q: "When a model performs great on training data but poorly on new data, this is:", opts: ["Underfitting", "Overfitting", "Optimization", "Normalizing"], ans: "Overfitting" },
+        { q: "Training an AI to play chess by rewarding wins and penalizing losses uses:", opts: ["Reinforcement Learning", "Unsupervised Clustering", "Static Tables", "Word Processing"], ans: "Reinforcement Learning" },
+        { q: "In supervised learning, the correct output tag attached to each training example is a:", opts: ["Label", "Bug", "Loop", "Pixel"], ans: "Label" },
+        { q: "Customer segmentation in marketing commonly relies on:", opts: ["Unsupervised Learning", "Syntax Errors", "Binary Search", "BIOS settings"], ans: "Unsupervised Learning" }
+      ],
+      essay: [
+        "Compare Supervised Learning and Unsupervised Learning.",
+        "Explain Reinforcement Learning and give one practical example.",
+        "Differentiate between Classification and Regression in Supervised Learning.",
+        "Why do we separate datasets into Training Data and Testing Data?",
+        "Define Overfitting and explain why it is a problem in Machine Learning.",
+        "Explain how a spam filter learns to detect unwanted emails.",
+        "Give an example of a problem best solved using Linear Regression.",
+        "What role does 'Clustering' play in Unsupervised Learning?",
+        "List the main stages of building and training a Machine Learning model.",
+        "What happens if a Machine Learning model is trained on biased or incomplete data?"
+      ]
+    },
+    "6": {
+      title: "Lesson 6: Generative AI & Large Language Models",
+      tf: [
+        { q: "Generative AI can create new text, images, audio, and code based on prompts.", ans: "True" },
+        { q: "Large Language Models (LLMs) are trained on massive amounts of text data.", ans: "True" },
+        { q: "Generative AI never makes mistakes or produces inaccurate facts.", ans: "False" },
+        { q: "AI hallucination refers to generating confident-sounding but false information.", ans: "True" },
+        { q: "A prompt is the instruction or question given by the user to a Generative AI model.", ans: "True" },
+        { q: "GANs (Generative Adversarial Networks) use two competing neural networks.", ans: "True" },
+        { q: "In GANs, the Generator creates fake data while the Discriminator evaluates it.", ans: "True" },
+        { q: "Prompt engineering helps improve the accuracy and relevance of AI responses.", ans: "True" },
+        { q: "Generative AI can assist programmers by suggesting and explaining code.", ans: "True" },
+        { q: "Users should verify critical information generated by AI using reliable sources.", ans: "True" }
+      ],
+      mcq: [
+        { q: "What distinguishes Generative AI from traditional analytical AI?", opts: ["It only sorts numbers", "It creates original content like text, images, and code", "It works without electricity", "It cannot process language"], ans: "It creates original content like text, images, and code" },
+        { q: "What does LLM stand for?", opts: ["Local Logic Machine", "Large Language Model", "Linear Learning Method", "Low Latency Memory"], ans: "Large Language Model" },
+        { q: "When an AI generates fabricated or false information confidently, it is called:", opts: ["Compilation", "Hallucination", "Encryption", "Debugging"], ans: "Hallucination" },
+        { q: "What are the two networks inside a GAN (Generative Adversarial Network)?", opts: ["Input and Output", "Generator and Discriminator", "Client and Server", "CPU and RAM"], ans: "Generator and Discriminator" },
+        { q: "The text instruction a user types into an AI tool is called a:", opts: ["Compiler", "Prompt", "Pixel", "Router"], ans: "Prompt" },
+        { q: "Which role in a GAN tries to distinguish real data from AI-generated data?", opts: ["Generator", "Discriminator", "Translator", "Scanner"], ans: "Discriminator" },
+        { q: "Crafting clear, specific instructions to get better AI outputs is called:", opts: ["Hardware repair", "Prompt Engineering", "Cable crimping", "Disk formatting"], ans: "Prompt Engineering" },
+        { q: "How do Large Language Models generate sentences?", opts: ["By predicting the most likely next word/token", "By copying a single book", "By random keyboard presses", "By manual human typing"], ans: "By predicting the most likely next word/token" },
+        { q: "Which of the following is a responsible practice when using Generative AI?", opts: ["Blindly trusting medical advice", "Fact-checking outputs against trusted sources", "Submitting AI work as original without review", "Sharing passwords in prompts"], ans: "Fact-checking outputs against trusted sources" },
+        { q: "Generating realistic synthetic images from text descriptions is an ability of:", opts: ["Generative AI", "Basic Calculators", "Spreadsheet filters", "Antivirus scanners"], ans: "Generative AI" }
+      ],
+      essay: [
+        "Define Generative AI and mention three types of content it can produce.",
+        "What is a Large Language Model (LLM), and how does it generate text?",
+        "Explain the concept of 'AI Hallucination' and how users should handle it.",
+        "Describe how Generative Adversarial Networks (GANs) work.",
+        "Compare the roles of the Generator and Discriminator in a GAN.",
+        "What is Prompt Engineering, and why is it important?",
+        "Give three guidelines for writing an effective prompt for an AI assistant.",
+        "Mention two ways students or teachers can use Generative AI positively.",
+        "Mention two potential risks or misuses of Generative AI.",
+        "Why should sensitive personal data never be entered into public AI prompts?"
+      ]
+    },
+    "7": {
+      title: "Lesson 7: Information Verification & Digital Credibility",
+      tf: [
+        { q: "Misinformation is false information spread without necessarily intending harm.", ans: "True" },
+        { q: "Disinformation is deliberately created and spread to deceive people.", ans: "True" },
+        { q: "Deepfakes use AI to manipulate videos or audio to make people appear to say things they never did.", ans: "True" },
+        { q: "Checking the author’s credentials and publication date helps evaluate credibility.", ans: "True" },
+        { q: "A high number of likes or shares guarantees that a social media post is true.", ans: "False" },
+        { q: "The 'Rule of Three Sources' recommends verifying news across at least three independent credible outlets.", ans: "True" },
+        { q: "Reverse image search helps check whether a photo is old or taken out of context.", ans: "True" },
+        { q: "Official domains like .gov and .edu are generally more reliable than anonymous blogs.", ans: "True" },
+        { q: "Clickbait headlines often exaggerate facts to attract clicks and ad revenue.", ans: "True" },
+        { q: "Critical thinking is essential before sharing news or images online.", ans: "True" }
+      ],
+      mcq: [
+        { q: "False information created intentionally to mislead others is called:", opts: ["Misinformation", "Disinformation", "Fact-checking", "Citation"], ans: "Disinformation" },
+        { q: "Sharing false news by mistake without malicious intent is:", opts: ["Disinformation", "Misinformation", "Encryption", "Programming"], ans: "Misinformation" },
+        { q: "AI-manipulated videos or audio that mimic real people are known as:", opts: ["Deepfakes", "Spreadsheets", "Flowcharts", "Firewalls"], ans: "Deepfakes" },
+        { q: "What does the 'Three Sources Rule' advise when verifying online news?", opts: ["Trust the first post you see", "Confirm the claim across three independent reliable sources", "Ask three friends on chat", "Check three memes"], ans: "Confirm the claim across three independent reliable sources" },
+        { q: "Which tool allows you to upload a photo to find its original source and date?", opts: ["Reverse Image Search", "Text Editor", "Calculator", "Audio Recorder"], ans: "Reverse Image Search" },
+        { q: "Sensational headlines designed to provoke emotion and get clicks are called:", opts: ["Citations", "Clickbait", "Algorithms", "Abstracts"], ans: "Clickbait" },
+        { q: "Which website domain extension typically belongs to government institutions?", opts: [".com", ".gov", ".net", ".xyz"], ans: ".gov" },
+        { q: "Which of the following is a warning sign of fake news?", opts: ["Clear author name and references", "Missing date, extreme emotional language, and no sources", "Published by an official agency", "Supported by peer-reviewed data"], ans: "Missing date, extreme emotional language, and no sources" },
+        { q: "Why is checking the publication date of an article important?", opts: ["Old news may be shared out of context as current events", "Newer articles are always false", "Dates affect screen brightness", "It is not important"], ans: "Old news may be shared out of context as current events" },
+        { q: "Which visual clue often helps spot an AI-generated or deepfake image?", opts: ["Unnatural hands, distorted backgrounds, or strange lighting", "High resolution only", "File size under 1 MB", "Black and white colors"], ans: "Unnatural hands, distorted backgrounds, or strange lighting" }
+      ],
+      essay: [
+        "Differentiate between Misinformation and Disinformation.",
+        "Define Deepfakes and explain why they pose a challenge to digital credibility.",
+        "Explain the 'Rule of Three Sources' in verifying online information.",
+        "List five criteria for evaluating the credibility of a website or article.",
+        "How can Reverse Image Search help detect fake or misleading photos?",
+        "What is Clickbait, and how can readers recognize it?",
+        "Mention three visual or audio signs that may indicate a video is a Deepfake.",
+        "Why is verifying information before sharing it a civic and ethical responsibility?",
+        "Compare the reliability of .gov / .edu websites with unverified social media posts.",
+        "Describe the steps you would take if you saw a shocking viral news story online."
+      ]
+    },
+    "8": {
+      title: "Lesson 8: AI Ethics & Bias",
+      tf: [
+        { q: "AI ethics focuses on ensuring AI systems are fair, safe, and respect human rights.", ans: "True" },
+        { q: "Algorithmic bias occurs when AI produces unfair outcomes for certain groups.", ans: "True" },
+        { q: "AI systems are completely immune to human prejudices.", ans: "False" },
+        { q: "Biased training data leads to biased AI decisions.", ans: "True" },
+        { q: "Transparency (Explainability) means understanding how an AI arrived at a decision.", ans: "True" },
+        { q: "Accountability means humans and organizations remain responsible for AI actions.", ans: "True" },
+        { q: "Collecting personal user data without consent violates data privacy principles.", ans: "True" },
+        { q: "Diverse and representative datasets help reduce bias in AI models.", ans: "True" },
+        { q: "AI should assist human decision-making rather than replace human empathy in critical areas.", ans: "True" },
+        { q: "Ethical AI guidelines prohibit using AI to harm or discriminate against people.", ans: "True" }
+      ],
+      mcq: [
+        { q: "What is the primary cause of algorithmic bias in AI systems?", opts: ["Fast processors", "Biased or unrepresentative training data", "Large monitors", "Clean code"], ans: "Biased or unrepresentative training data" },
+        { q: "Which ethical principle ensures we can understand how an AI reached its decision?", opts: ["Secrecy", "Transparency (Explainability)", "Automation", "Compression"], ans: "Transparency (Explainability)" },
+        { q: "Who is ultimately accountable when an AI system causes harm or makes an error?", opts: ["The computer screen", "The developers and organizations deploying the AI", "The electricity company", "Nobody"], ans: "The developers and organizations deploying the AI" },
+        { q: "Protecting users’ personal information from unauthorized collection or misuse is:", opts: ["Data Privacy", "Overfitting", "Debugging", "Compilation"], ans: "Data Privacy" },
+        { q: "If a hiring AI rejects qualified candidates from a specific group due to past data, this is:", opts: ["Algorithmic Bias", "Hardware Failure", "Syntax Error", "Data Backup"], ans: "Algorithmic Bias" },
+        { q: "How can developers reduce bias in Machine Learning models?", opts: ["Use diverse, balanced, and audited datasets", "Hide the training data", "Use smaller screens", "Delete testing sets"], ans: "Use diverse, balanced, and audited datasets" },
+        { q: "Which principle requires that AI treats all individuals and groups equitably?", opts: ["Fairness", "Speed", "Latency", "Storage"], ans: "Fairness" },
+        { q: "Why is human oversight important in high-stakes AI (such as medical or legal decisions)?", opts: ["To ensure ethical judgment and prevent critical errors", "Because AI cannot do math", "To slow down hospitals", "It is not needed"], ans: "To ensure ethical judgment and prevent critical errors" },
+        { q: "Informed consent in AI applications means:", opts: ["Users know what data is collected and agree to how it is used", "Data is taken secretly", "Users cannot delete their accounts", "Passwords are public"], ans: "Users know what data is collected and agree to how it is used" },
+        { q: "A system whose internal decision logic is hidden and unexplainable is often called a:", opts: ["Black Box", "White Board", "Flowchart", "Spreadsheet"], ans: "Black Box" }
+      ],
+      essay: [
+        "Define AI Ethics and explain why it is important today.",
+        "What is Algorithmic Bias, and how does it enter an AI system?",
+        "Give a real-world example of how biased data can lead to unfair AI outcomes.",
+        "Explain the principle of Transparency (Explainability) in AI.",
+        "What does Accountability mean in the context of Artificial Intelligence?",
+        "How does AI impact Data Privacy, and how can user data be protected?",
+        "Suggest three practical ways developers can reduce bias in AI models.",
+        "Why is human oversight ('human-in-the-loop') essential in sensitive fields like healthcare?",
+        "What is meant by a 'Black Box' AI model, and why can it be risky?",
+        "Summarize the five core pillars of responsible and ethical AI."
+      ]
+    },
+    "9": {
+      title: "Lesson 9: Cybersecurity & Protecting Digital Identity",
+      tf: [
+        { q: "Cybersecurity involves protecting systems, networks, and data from digital attacks.", ans: "True" },
+        { q: "Phishing attacks trick users into revealing passwords or financial info via fake messages.", ans: "True" },
+        { q: "Using the same weak password for all accounts is a safe security practice.", ans: "False" },
+        { q: "Two-Factor Authentication (2FA) adds an extra security layer beyond just a password.", ans: "True" },
+        { q: "Ransomware locks or encrypts a victim’s files and demands payment to unlock them.", ans: "True" },
+        { q: "Keeping software and operating systems updated helps patch security vulnerabilities.", ans: "True" },
+        { q: "Public Wi-Fi networks are always safe for entering bank passwords without protection.", ans: "False" },
+        { q: "Encryption scrambles data so only authorized parties with the key can read it.", ans: "True" },
+        { q: "Social engineering manipulates human psychology rather than hacking technical code.", ans: "True" },
+        { q: "Regular data backups help recover files after a malware attack or hardware failure.", ans: "True" }
+      ],
+      mcq: [
+        { q: "Fraudulent emails or websites pretending to be trusted organizations to steal data are:", opts: ["Phishing", "Firewalls", "Backups", "Updates"], ans: "Phishing" },
+        { q: "Which security method requires a password plus a second verification code or biometric?", opts: ["Single Sign-On", "Two-Factor Authentication (2FA)", "Auto-fill", "Cache"], ans: "Two-Factor Authentication (2FA)" },
+        { q: "Malware that encrypts user files and demands money for the decryption key is:", opts: ["Antivirus", "Ransomware", "Firewall", "Browser"], ans: "Ransomware" },
+        { q: "Converting readable data into unreadable ciphertext to protect confidentiality is:", opts: ["Encryption", "Compression", "Formatting", "Indexing"], ans: "Encryption" },
+        { q: "Which of the following is the strongest password?", opts: ["12345678", "password2026", "Tr#9kL$2mP!8vQ", "ahmed123"], ans: "Tr#9kL$2mP!8vQ" },
+        { q: "Manipulating people into giving up confidential information is known as:", opts: ["Social Engineering", "Data Mining", "Cloud Storage", "Web Hosting"], ans: "Social Engineering" },
+        { q: "What is the main function of a Firewall?", opts: ["Cool down the CPU", "Monitor and filter incoming and outgoing network traffic", "Increase screen resolution", "Edit videos"], ans: "Monitor and filter incoming and outgoing network traffic" },
+        { q: "Why is installing regular operating system updates important for security?", opts: ["They fix security flaws (vulnerabilities) exploited by hackers", "They delete all user files", "They slow down the internet", "They change keyboard keys"], ans: "They fix security flaws (vulnerabilities) exploited by hackers" },
+        { q: "Which protocol indicates an encrypted, secure connection on a website?", opts: ["HTTP", "HTTPS", "FTP", "SMTP"], ans: "HTTPS" },
+        { q: "What is the best defense against losing data due to a Ransomware attack?", opts: ["Paying the ransom immediately", "Maintaining regular offline or cloud backups", "Turning off antivirus", "Sharing passwords"], ans: "Maintaining regular offline or cloud backups" }
+      ],
+      essay: [
+        "Define Cybersecurity and explain why protecting digital identity is vital.",
+        "Explain what Phishing is and list three signs of a phishing email.",
+        "What is Two-Factor Authentication (2FA), and why is it much safer than a password alone?",
+        "Define Ransomware and explain how regular backups protect against it.",
+        "What is Social Engineering? Give one common example.",
+        "Explain the role of Encryption in protecting sensitive communications.",
+        "List four characteristics of a strong, secure password.",
+        "What is the difference between HTTP and HTTPS?",
+        "Mention three precautions you should take when using public Wi-Fi networks.",
+        "Summarize five essential daily habits to stay safe online."
+      ]
+    }
+  };
+
+  let currentLesson = null;
+  let shuffledTF = [];
+  let shuffledMCQ = [];
+  let timerInterval = null;
+  let secondsLeft = 3 * 60 * 60;
+  let startTime = 0;
+  let hwActive = false;
+
+  function shuffle(arr) {
+    return arr.map(v => ({ v, sort: Math.random() })).sort((a, b) => a.sort - b.sort).map(({ v }) => v);
+  }
+
+  function startHomework() {
+    const name = document.getElementById('studentName').value.trim();
+    if (!name) { alert("يرجى إدخال اسم الطالب الثلاثي أولاً."); return; }
+
+    const selectedId = document.getElementById('lessonSelect').value;
+    currentLesson = LESSONS[selectedId] || LESSONS["1"];
+    document.getElementById('hwSubTitle').innerText = currentLesson.title;
+
+    shuffledTF = shuffle(currentLesson.tf);
+    shuffledMCQ = shuffle(currentLesson.mcq).map(q => ({ ...q, opts: shuffle(q.opts) }));
+
+    const box = document.getElementById('hwQuestionsContainer');
+    let html = '<h3>First: True or False (10 Marks)</h3>';
+    shuffledTF.forEach((item, i) => {
+      html += `<div class="q-card">
+        <div class="q-text" style="margin-bottom:10px;">${i + 1}. ${item.q}</div>
+        <label class="option"><input type="radio" name="tf_${i}" value="True"> True</label>
+        <label class="option"><input type="radio" name="tf_${i}" value="False"> False</label>
+      </div>`;
+    });
+
+    html += '<h3>Second: Multiple Choice (10 Marks)</h3>';
+    shuffledMCQ.forEach((item, i) => {
+      html += `<div class="q-card">
+        <div class="q-text" style="margin-bottom:10px;">${i + 1}. ${item.q}</div>
+        ${item.opts.map(opt => `<label class="option"><input type="radio" name="mcq_${i}" value="${opt}"> ${opt}</label>`).join('')}
+      </div>`;
+    });
+
+    html += '<h3>Third: Essay & Analytical Questions (Teacher Review)</h3>';
+    currentLesson.essay.forEach((qText, i) => {
+      const isCode = qText.toLowerCase().includes('python');
+      html += `<div class="q-card">
+        <div class="q-text" style="margin-bottom:10px;">${i + 1}. ${qText}</div>
+        <textarea id="essay_${i}" class="${isCode ? 'code-box' : ''}" placeholder="${isCode ? '# Write Python code here...' : 'Write your answer here...'}"></textarea>
+      </div>`;
+    });
+
+    box.innerHTML = html;
+
+    document.getElementById('hwStartScreen').classList.add('hidden');
+    document.getElementById('hwExamScreen').classList.remove('hidden');
+    document.getElementById('timerBox').style.display = 'block';
+
+    hwActive = true;
+    startTime = Date.now();
+    timerInterval = setInterval(() => {
+      secondsLeft--;
+      const h = String(Math.floor(secondsLeft / 3600)).padStart(2, '0');
+      const m = String(Math.floor((secondsLeft % 3600) / 60)).padStart(2, '0');
+      const s = String(secondsLeft % 60).padStart(2, '0');
+      document.getElementById('timerBox').innerText = `⏱️ ${h}:${m}:${s}`;
+      if (secondsLeft <= 0) { clearInterval(timerInterval); finishHomework(); }
+    }, 1000);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function finishHomework() {
+    if (!hwActive) return;
+    hwActive = false;
+    clearInterval(timerInterval);
+
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.innerText = "جاري حفظ الواجب وإرساله...";
+
+    let score = 0;
+    let summary = "";
+    let reviewHtml = '<h3>📋 مراجعة إجاباتك:</h3>';
+
+    shuffledTF.forEach((item, i) => {
+      const sel = document.querySelector(`input[name="tf_${i}"]:checked`);
+      const val = sel ? sel.value : "لم يتم الحل";
+      const isRight = (val === item.ans);
+      if (isRight) score++;
+      summary += `TF ${i + 1}: ${item.q}\n➤ إجابة الطالب: ${val} (الصحيح: ${item.ans})\n\n`;
+      reviewHtml += `<div class="rev-card ${isRight ? 'rev-correct' : 'rev-wrong'}">
+        <div class="q-text">${i + 1}. ${item.q}</div>
+        <div>${isRight ? `<span class="badge-ok">✅ إجابتك صحيحة: ${val}</span>` : `<span class="badge-err">❌ إجابتك: ${val}</span> | <span class="badge-ok">✔ الصحيح: ${item.ans}</span>`}</div>
+      </div>`;
+    });
+
+    shuffledMCQ.forEach((item, i) => {
+      const sel = document.querySelector(`input[name="mcq_${i}"]:checked`);
+      const val = sel ? sel.value : "لم يتم الحل";
+      const isRight = (val === item.ans);
+      if (isRight) score++;
+      summary += `MCQ ${i + 1}: ${item.q}\n➤ إجابة الطالب: ${val} (الصحيح: ${item.ans})\n\n`;
+      reviewHtml += `<div class="rev-card ${isRight ? 'rev-correct' : 'rev-wrong'}">
+        <div class="q-text">${i + 1}. ${item.q}</div>
+        <div>${isRight ? `<span class="badge-ok">✅ إجابتك صحيحة: ${val}</span>` : `<span class="badge-err">❌ إجابتك: ${val}</span> | <span class="badge-ok">✔ الصحيح: ${item.ans}</span>`}</div>
+      </div>`;
+    });
+
+    currentLesson.essay.forEach((qText, i) => {
+      const val = document.getElementById(`essay_${i}`).value.trim() || "No Answer";
+      summary += `Essay ${i + 1}: ${qText}\n➤ إجابة الطالب:\n${val}\n\n`;
+    });
+
+    const elapsedSec = Math.floor((Date.now() - startTime) / 1000);
+    const timeTaken = `${Math.floor(elapsedSec / 3600)}h ${Math.floor((elapsedSec % 3600) / 60)}m ${elapsedSec % 60}s`;
+
+    const payload = {
+      studentName: document.getElementById('studentName').value.trim(),
+      lessonTitle: currentLesson.title,
+      score: score,
+      tabSwitches: 0,
+      timeTaken: timeTaken,
+      answersSummary: summary
+    };
+
+    fetch(API_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain" },
+      body: JSON.stringify(payload)
+    })
+    .then(() => {
+      document.getElementById('hwExamScreen').classList.add('hidden');
+      document.getElementById('timerBox').style.display = 'none';
+      document.getElementById('hwResultScreen').classList.remove('hidden');
+      document.getElementById('finalScore').innerText = `${score} / 20`;
+      document.getElementById('resultDetails').innerText = `تم تسجيل درجتك وإرسال إجابات الواجب إلى Eng: Bishoy Nabil بنجاح. (الوقت المستغرق: ${timeTaken})`;
+      document.getElementById('hwReviewContainer').innerHTML = reviewHtml;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    })
+    .catch(() => {
+      alert("تعذر الاتصال بالإنترنت أثناء الإرسال، حاول مرة أخرى.");
+      btn.disabled = false;
+    });
+  }
+
+  /* ================= DATA: 130 WEEKLY ASSESSMENT QUESTIONS ================= */
+  const TF_DATA = [
+    { q: "Computational thinking is an organized approach to thinking that helps us solve problems by mimicking how computers work.", ans: "True", exp: "صحيح: التفكير الحسابي هو أسلوب منظم يحاكي طريقة عمل الحاسوب لحل المشكلات." },
+    { q: "When identifying the inputs and outputs for a problem, we utilize the skill of abstraction.", ans: "True", exp: "صحيح: التجريد (Abstraction) يركز على المدخلات والمخرجات الأساسية ويتجاهل التفاصيل غير الضرورية." },
+    { q: "Algorithm design refers to setting specific, logically ordered steps to solve a problem.", ans: "True", exp: "صحيح: الخوارزمية هي مجموعة خطوات منطقية ومرتبة لحل المشكلة." },
+    { q: "The int() function can automatically convert Arabic text like the word 'five' into the integer 5 without errors.", ans: "False", exp: "خطأ: دالة int() تحول النصوص الرقمية فقط مثل '5'، أما الكلمات فتسبب خطأ ValueError." },
+    { q: "Problem-solving steps are completely separate and unrelated to computational thinking steps.", ans: "False", exp: "خطأ: خطوات حل المشكلات مترابطة وتعتمد مباشرةً على مهارات التفكير الحسابي." },
+    { q: "If the remainder of dividing a number by 2 equals zero, it means the number is odd.", ans: "False", exp: "خطأ: إذا كان باقي القسمة على 2 يساوي صفر (num % 2 == 0) فالعدد زوجي (Even) وليس فردياً." },
+    { q: "To display results and outputs on the screen, the input() function is used.", ans: "False", exp: "خطأ: دالة print() هي المسؤولة عن عرض المخرجات، بينما input() لاستقبال المدخلات." },
+    { q: "The code block written under else is always executed regardless of whether the condition in the if statement is true or false.", ans: "False", exp: "خطأ: الكود تحت else يُنفذ فقط عندما يكون شرط if غير محقق (False)." },
+    { q: "It is preferable to use the int data type instead of float when calculating averages to avoid losing precision if the result is a decimal.", ans: "False", exp: "خطأ: يُفضل استخدام float لحساب المتوسطات لأن الناتج غالباً ما يحتوي على كسور عشرية." },
+    { q: "To repeat the execution of a code block a specific number of times to simplify the solution, the for loop is used.", ans: "True", exp: "صحيح: حلقة for تُستخدم لتكرار تنفيذ الكود عدداً محدداً من المرات." },
+    { q: "In Python, the == operator is used to test equality between two values in conditional statements.", ans: "True", exp: "صحيح: علامة == للمقارنة واختبار التساوي، بينما = للتخصيص." },
+    { q: "In the example of adding two numbers, abstraction means paying attention to the window color and font type used in the program.", ans: "False", exp: "خطأ: التجريد يعني تجاهل التفاصيل الشكلية مثل لون النافذة ونوع الخط والتركيز على العملية الحسابية." },
+    { q: "The oval shape in a flowchart represents input and output operations.", ans: "False", exp: "خطأ: الشكل البيضاوي (Oval) يمثل البداية والنهاية (Start/End)، أما متوازي الأضلاع فللمدخلات والمخرجات." },
+    { q: "The rectangle shape in a flowchart represents arithmetic operations or fixed steps.", ans: "True", exp: "صحيح: المستطيل (Rectangle) يُستخدم لعمليات المعالجة والعمليات الحسابية." },
+    { q: "An algorithm that relies on checking elements of a list to locate a specific element is called a Sorting algorithm.", ans: "False", exp: "خطأ: البحث عن عنصر محدد في قائمة يُسمى خوارزمية بحث (Search algorithm) وليس فرزاً (Sorting)." }
+  ];
+
+  const MCQ_DATA = [
+    { q: "When setting specific, logically ordered steps to reach a solution for a specific problem, we are performing the process of:", opts: ["Algorithm design", "Abstraction", "Input identification", "Converting the solution into code"], ans: 0, exp: "تصميم الخوارزمية (Algorithm design) هو وضع خطوات منطقية مرتبة للحل." },
+    { q: "In the code statement if num % 2 == 0:, what does the % symbol represent mathematically?", opts: ["Percentage", "Long division", "Modulus (Remainder of division)", "Repeated multiplication"], ans: 2, exp: "علامة % في بايثون تُسمى Modulus وتُرجع باقي القسمة." },
+    { q: "In the code expression sum += i, what does this operation mean programmatically?", opts: ["sum = sum - i", "sum = sum + i", "sum = i + 1", "sum = i"], ans: 1, exp: "المعامل += يضيف قيمة i إلى القيمة الحالية للمتغير sum." },
+    { q: "When solving the problem of determining whether a student passed or failed based on 3 grades, what is the logical first step in designing the algorithm?", opts: ["Calculate the total sum immediately", "Compare with the passing grade", "Input the three grades", "Print the result"], ans: 2, exp: "أول خطوة منطقية هي إدخال الدرجات الثلاث (Input the three grades) قبل حسابها أو مقارنتها." },
+    { q: "What is the correct result of executing the following code?", code: 'num = 4\nif num % 2 == 0;\n    print("Even")\nelse:\n    print("Odd")', opts: ["Odd", "Even", "Syntax / Program Error", "Prints nothing"], ans: 2, exp: "يوجد خطأ صياغة (Syntax Error) بسبب وضع فاصلة منقوطة (;) بدلاً من نقطتين رأسيتين (:) في نهاية جملة if." },
+    { q: "What is the output of executing the code:", code: 'text = "Hello"\nprint(len(text))', opts: ["4", "5", "6", "Program Error"], ans: 1, exp: "كلمة 'Hello' تتكون من 5 أحرف، ودالة len() تحسب عدد الأحرف." },
+    { q: "What is the output of:", code: 'print("h" in "hello")', opts: ["True", "False", "hhello", "Program Error"], ans: 0, exp: "الحرف 'h' (صغير) موجود في بداية كلمة 'hello' لذلك الناتج True." },
+    { q: "What is the expected output of the following code:", code: 'txt = "Python"\nprint(txt[1])', opts: ["p", "y", "Python", "n"], ans: 1, exp: "الفهرسة تبدأ من 0 ('P')، لذا الفهرس [1] يطبع الحرف الثاني وهو 'y'." },
+    { q: "What is the expected output of the following code:", code: 'print(len([1, 6, 3, 0]))', opts: ["10", "4", "1630", "3"], ans: 1, exp: "القائمة تحتوي على 4 عناصر، ودالة len() تُرجع عدد العناصر وهو 4." },
+    { q: "Which of the following data representations is considered a string in Python?", opts: ["[1,2,3]", '"Hello"', "{1, 2, 3}", "(1, 2, 3)"], ans: 1, exp: "النصوص (Strings) في بايثون تُكتب بين علامتي تنصيص مثل \"Hello\"." },
+    { q: "Which of the following statements is the correct syntax to create a List in Python?", opts: ['names ("Ahmed", "Ali")', 'names = ["Ahmed", "Ali"]', 'names = {"Ahmed", "Ali"}', 'names = <"Ahmed", "Ali">'], ans: 1, exp: "القوائم (Lists) تُنشأ باستخدام الأقواس المربعة [ ]." },
+    { q: "Which function is used to add an element to the end of a List in Python?", opts: ["add()", "append()", "insert()", "push()"], ans: 1, exp: "دالة append() تضيف العنصر إلى نهاية القائمة." },
+    { q: "What is the expected output of the following code:", code: 'names = ["Ahmed", "Ali", "Sara"]\nnames.remove("Ali")\nprint(names)', opts: ["['Ahmed', 'Ali', 'Sara']", "['Ahmed', 'Sara']", "['Ali', 'Sara']", "Error"], ans: 1, exp: "دالة remove('Ali') تحذف العنصر 'Ali' فيتبقى ['Ahmed', 'Sara']." },
+    { q: "What is the expected output of the following code:", code: 'numbers = [10, 20, 30, 40]\nprint(numbers[2])', opts: ["10", "20", "30", "40"], ans: 2, exp: "الفهرس 0 هو 10، والفهرس 1 هو 20، والفهرس 2 هو 30." },
+    { q: "What is the expected output of the following code:", code: 'print(len([1, 2, 3, 4]))', opts: ["3", "4", "5", "Error"], ans: 1, exp: "القائمة تضم 4 عناصر." },
+    { q: "What is the correct output of the following code?", code: 'num = 50\nif num % 2 == 0:\n    print("Even")\nelse:\n    print("Odd")', opts: ["Odd", "Even", "Program error", "Prints nothing"], ans: 1, exp: "العدد 50 يقبل القسمة على 2 بدون باقٍ، لذا يطبع Even." },
+    { q: "What is the function used to add an element to the end of a list?", opts: ["add()", "append()", "insert()", "push()"], ans: 1, exp: "append() هي الدالة المخصصة للإضافة في نهاية القائمة." },
+    { q: "In the code (sum += i), what does this operation mean in programming?", opts: ["sum = sum - i", "sum = sum + i", "sum = i + 1", "sum = i"], ans: 1, exp: "اختصار لعملية الجمع التراكمي sum = sum + i." },
+    { q: "Which keyword is used to define a function in Python?", opts: ["Function", "define", "def", "func"], ans: 2, exp: "الكلمة المحجوزة def تُستخدم لتعريف الدوال في بايثون." },
+    { q: "What is the difference between print() and return() inside the function?", opts: ["print() displays the value on the screen, while return() returns the value to the variable that receives it.", "print() is faster than return()", "There is no difference", "return() displays the value on the screen only."], ans: 0, exp: "print تطبع على الشاشة فقط، بينما return تُعيد القيمة للبرنامج لاستخدامها وتخزينها في متغير." },
+    { q: "In calling the function add_numbers(3, 5), what are the values 3 and 5 called?", opts: ["Parameters", "Arguments", "Variables", "Constants"], ans: 1, exp: "القيم الفعلية المُمررة عند استدعاء الدالة تُسمى Arguments." },
+    { q: "Which of the following represents the main benefit of using functions with parameters?", opts: ["Making the program contain more lines", "Creating only global variables", "Avoiding code repetition, organizing the program and making it reusable", "Eliminating the need to use variables"], ans: 2, exp: "الدوال تمنع تكرار الكود وتنظم البرنامج وتجعل الكود قابلاً لإعادة الاستخدام." },
+    { q: "What are the two keywords used for error handling in Python?", opts: ["if, else", "for, while", "try, except", "def, return"], ans: 2, exp: "تُستخدم try و except لاصطياد الأخطاء ومعالجتها دون توقف البرنامج." },
+    { q: "What is the primary purpose of using the try and except code blocks?", opts: ["To speed up program execution", "To prevent the program from stopping when an error occurs and to provide an appropriate message", "To create new variables", "To delete files"], ans: 1, exp: "منع انهيار البرنامج المفاجئ عند حدوث خطأ وعرض رسالة مناسبة للمستخدم." },
+    { q: "What is the expected output of the following code?", code: 'try:\n    result = 10 / 0\n    print(result)\nexcept:\n    print("Cannot divide!")', opts: ["Cannot divide!", "0", "result = 10", "An error occurs and the program stops"], ans: 0, exp: "القسمة على صفر تسبب خطأ، فينتقل التنفيذ مباشرةً إلى except ويطبع Cannot divide!" },
+    { q: "What is the expected output of the following code?", code: 'try:\n    x = int("abc")\nexcept:\n    print("Wrong input !")', opts: ["Wrong input !", "50", "100", "An error occurs and the program stops"], ans: 0, exp: "تحويل النص 'abc' إلى رقم يسبب ValueError فيُنفذ جزء except ويطبع Wrong input !" },
+    { q: "What does break do in code that combines while and try?", opts: ["Stops the entire program", "Moves to except", "Exits the while loop when the input is successful", "Repeats the loop"], ans: 2, exp: "تُنهي جملة break حلقة التكرار while فور نجاح المستخدم في إدخال بيانات صحيحة." },
+    { q: "What is the expected output of the following code?", code: 'try:\n    num1 = int("10")\n    num2 = int("2")\n    print(num1 / num2)\nexcept:\n    print("Error")', opts: ["Error", "5.0", "10 / 2", "2"], ans: 1, exp: "لا يوجد أي خطأ في الكود، وناتج قسمة 10 / 2 في بايثون هو عدد عشري 5.0." },
+    { q: "What is the expected output of the following code if the user enters 0?", code: 'try:\n    num = int(input("Enter: "))\n    result = 100 / num\n    print(result)\nexcept ValueError:\n    print("Enter numbers only!")\nexcept ZeroDivisionError:\n    print("Cannot divide by zero!")', opts: ["100", "Enter numbers only!", "Cannot divide by zero!", "0"], ans: 2, exp: "إدخال 0 يسبب خطأ ZeroDivisionError فيُنفذ البلوك الخاص به." },
+    { q: "In the following code, what message appears if the user enters 'abc'?", code: 'try:\n    age = int(input("Enter age: "))\n    print("Next year: ", age + 1)\nexcept ValueError:\n    print("Please enter a valid number! ")\nexcept:\n    print("Unknown error!")', opts: ["Next year: abc1", "Unknown error!", "Please enter a valid number!", "The program stops without a message"], ans: 2, exp: "إدخال نص غير رقمي يطلق استثناء ValueError المحدد." },
+    { q: "What is the correct definition of an artificial intelligence (machine learning) model?", opts: ["A program that always produces the same result.", "A set of fixed instructions.", "A system that learns from data and uses what it has learned to predict new outcomes.", "An electronic calculator."], ans: 2, exp: "نموذج الذكاء الاصطناعي يتعلم الأنماط من البيانات التاريخية للتنبؤ بنتائج جديدة." },
+    { q: "Which of the following examples represents 'historical data' (past data) that can be used for prediction?", opts: ["Weather forecasts for the coming week.", "A student's grades over the past few months.", "Names of new students.", "The colors of pens in a classroom."], ans: 1, exp: "الدرجات السابقة للطالب هي بيانات تاريخية فعلية يمكن التدريب عليها للتنبؤ بمستواه." },
+    { q: "What is a 'pattern' in the context of artificial intelligence?", opts: ["An aesthetically pleasing program design.", "A recurring rule or relationship within data.", "A new programming language.", "A type of file format."], ans: 1, exp: "النمط (Pattern) هو علاقة أو قاعدة متكررة داخل البيانات يكتشفها النموذج." },
+    { q: "In the equation y = 10x + 40, what is the value of b (the bias/constant term)?", opts: ["10", "x", "40", "y"], ans: 2, exp: "في المعادلة الخطية y = wx + b، الحد الثابت b هو 40." },
+    { q: "What is the meaning of the value w = 10 in a linear model?", opts: ["The student starts with 10 points.", "Each hour of study increases the score by 10 points.", "The student studies for 10 hours.", "The maximum score is 10."], ans: 1, exp: "الوزن w = 10 يمثل معدل التغير (كل ساعة مذاكرة إضافية تزيد الدرجة بمقدار 10 نقاط)." },
+    { q: "Which of the following examples represents traditional rule-based programming?", opts: ["A program that learns from images of cats and dogs.", "A calculator that adds two numbers based on fixed instructions.", "A system that predicts stock prices.", "A program that recognizes handwriting."], ans: 1, exp: "الآلة الحاسبة تعتمد على قواعد وتعليمات برمجية ثابتة ومباشرة." },
+    { q: "Which of the following examples represents an artificial intelligence model?", opts: ["A program that prints 'Hello World.'", "A simple calculator.", "A system that predicts a student's score based on study hours.", "A program that adds two matrices."], ans: 2, exp: "التنبؤ بالدرجات بناءً على ساعات المذاكرة يعتمد على التعلم من البيانات." },
+    { q: "If we want to adjust the model such that each hour of study corresponds to 8 points, with a base score of 20, what is the correct equation?", opts: ["y = 20x + 8", "Y = 8 + 20x", "Y = 8x + 20", "y = 28x"], ans: 2, exp: "الوزن w = 8 والحد الثابت b = 20، فتكون المعادلة Y = 8x + 20." }
+  ];
+
+  const ESSAY_DATA = [
+    { q: "Define the term 'Algorithm', and briefly explain the purpose of using Sorting algorithms in programming?", ans: "Algorithm: A step-by-step set of logically ordered instructions to solve a specific problem.\nPurpose of Sorting Algorithms: To arrange data in a specific order (ascending or descending), making searching and data analysis much faster and easier." },
+    { q: "Write Python code for a sequential algorithm that takes the username as input and prints it preceded by the word 'Hello'?", ans: 'name = input("Enter your name: ")\nprint("Hello", name)' },
+    { q: "Compare traditional algorithms and Artificial Intelligence (AI) algorithms in terms of their nature of operation (fixed steps vs. learning from data)?", ans: "• Traditional Algorithms: Follow fixed, explicit rules written manually by a programmer (Input + Rules → Output).\n• AI Algorithms: Learn patterns automatically from historical data to make predictions or decisions without explicit step-by-step rules (Input + Data → Model/Rules)." },
+    { q: "Explain the operational concept of a conditional algorithm using an if statement to determine whether a number is positive or negative?", ans: "It checks a condition (e.g., if num > 0). If True, it prints 'Positive'; otherwise (else / elif num < 0), it prints 'Negative'." },
+    { q: "What is meant by the concept of 'Machine Learning'? Provide a descriptive example?", ans: "Machine Learning is a branch of AI that enables computers to learn from past data and improve their performance without being explicitly programmed.\nExample: Predicting a student's exam score based on past study hours, or filtering spam emails." },
+    { q: "Mention the characteristics of conditional algorithms and provide an illustrative example?", ans: "Characteristics: Depends on evaluating a Boolean condition (True/False), branches into different execution paths, and executes only one branch.\nExample: Checking if grade >= 50 to print 'Pass' or 'Fail'." },
+    { q: "Explain the difference between Search algorithms and Sorting algorithms?", ans: "• Search Algorithms: Used to locate a specific element inside a collection or list.\n• Sorting Algorithms: Used to rearrange elements in a specific order (alphabetical or numerical)." },
+    { q: "Explain how a Loop algorithm is executed to print the word 'Hello' five times in Python?", ans: 'Using a for loop with range(5):\nfor i in range(5):\n    print("Hello")\nThe loop repeats the print statement 5 times (for i = 0, 1, 2, 3, 4).' },
+    { q: "What is the primary function of the Decision shape (Diamond symbol) in flowcharts?", ans: "It represents a condition or question with two possible branches (Yes/True or No/False) to determine the next path of execution." },
+    { q: "Why is using a Loop better than manually writing statements multiple times in code?", ans: "It reduces code length, saves time, prevents human repetition errors, and makes the program easier to read and modify." },
+    { q: "Define a String in Python, and provide a code example?", ans: 'A String is a sequence of characters enclosed in single or double quotes.\nExample: message = "Welcome to Python"' },
+    { q: "Explain how you can access the first and last characters of the string 'Python' using Indexing?", ans: 's = "Python"\nFirst character: s[0]  # Output: "P"\nLast character: s[5] or s[-1]  # Output: "n"' },
+    { q: "What are the common uses of the len() function with strings? Provide an example?", ans: 'len() returns the total number of characters (including spaces) in a string.\nExample: len("Egypt") returns 5.' },
+    { q: "How can you check whether a specific character exists inside a string using the in operator?", ans: 'Using the syntax: "char" in string_variable\nExample: print("a" in "Cairo")  # Output: True' },
+    { q: "What are the key essential properties/characteristics of Strings in Python?", ans: "1. Ordered (each character has a specific index starting from 0).\n2. Immutable (cannot be changed directly after creation).\n3. Supports positive and negative indexing." },
+    { q: "How can you access the last character in a string using negative indexing in Python?", ans: 'Using index [-1], for example: word[-1]' },
+    { q: "Write Python code to check whether the character 'e' exists in the word 'apple'?", ans: 'print("e" in "apple")  # Output: True' },
+    { q: "What is the fundamental difference between positive indexing and negative indexing in Python strings?", ans: "• Positive Indexing starts from the left (beginning) at index 0.\n• Negative Indexing starts from the right (end) at index -1." },
+    { q: "Write a simple Python program using a for loop to print each character of the word 'Science' on a separate line?", ans: 'for ch in "Science":\n    print(ch)' },
+    { q: "Which function/method is used to convert text characters to uppercase letters in Python? Give an example?", ans: 'The .upper() method.\nExample: print("python".upper())  # Output: "PYTHON"' },
+    { q: "How can you convert the text 'Python' into a list of characters using the list() function? Write the code?", ans: 'chars = list("Python")\nprint(chars)  # Output: ["P", "y", "t", "h", "o", "n"]' },
+    { q: "Write Python code to create a list of fruit names, and then remove a specific fruit from it?", ans: 'fruits = ["Apple", "Banana", "Orange"]\nfruits.remove("Banana")\nprint(fruits)' },
+    { q: "Explain the functional difference between append() and remove() methods in Python lists?", ans: "• append(item): Adds a new element to the end of the list.\n• remove(item): Deletes the first matching element with the specified value from the list." },
+    { q: "Write Python code to convert the string 'Welcome' into a list of individual characters?", ans: 'letters = list("Welcome")\nprint(letters)' },
+    { q: "Write Python code that checks whether the number 5 exists in the list = [1, 2, 3, 4]?", ans: 'numbers = [1, 2, 3, 4]\nprint(5 in numbers)  # Output: False' },
+    { q: "Explain how a for loop operates with lists, accompanied by a brief code example?", ans: 'A for loop iterates over each element in the list one by one from start to end:\nitems = [10, 20, 30]\nfor x in items:\n    print(x)' },
+    { q: "What is the difference between a String and a List in terms of mutability (Immutable vs. Mutable)?", ans: "• String is Immutable: Its characters cannot be modified in place after creation.\n• List is Mutable: Elements can be added, removed, or changed directly." },
+    { q: "Write a loop that iterates through and prints the elements of the list ['A', 'B', 'C']?", ans: 'for item in ["A", "B", "C"]:\n    print(item)' },
+    { q: "Given the list numbers = [1, 2, 3, 4], write Python code to remove the element 3 from the list?", ans: 'numbers = [1, 2, 3, 4]\nnumbers.remove(3)\nprint(numbers)' },
+    { q: "Write Python code to create a list containing the names of five students, and then print the fourth element in the list?", ans: 'students = ["Ali", "Omar", "Sara", "Mona", "Nour"]\nprint(students[3])  # Index 3 is the fourth element ("Mona")' },
+    { q: "Define computational thinking?", ans: "Computational thinking is an organized problem-solving approach that breaks complex problems down into logical steps that a computer or human can execute." },
+    { q: "What is meant by deep learning?", ans: "Deep Learning is a subset of Machine Learning that uses multi-layered artificial neural networks inspired by the human brain to learn from massive amounts of data." },
+    { q: "State the basic steps of computational thinking skills when facing a new problem?", ans: "1. Decomposition (breaking the problem down)\n2. Pattern Recognition (finding similarities)\n3. Abstraction (focusing on key details)\n4. Algorithm Design (writing step-by-step instructions)" },
+    { q: "Define 'algorithm,' and briefly explain the purpose of using sorting algorithms in programming?", ans: "An algorithm is a finite sequence of well-defined steps to solve a problem. Sorting algorithms organize data in order to speed up searching and reporting." },
+    { q: "What is the difference between traditional algorithms and artificial intelligence algorithms?", ans: "Traditional algorithms follow static programmer-defined rules, whereas AI algorithms learn patterns dynamically from data and adapt to new inputs." },
+    { q: "Explain why it is preferable to use the float data type instead of int when calculating an average.", ans: "Because dividing a sum by the count often produces a decimal remainder (e.g., 85.5), and int truncates the decimal part causing loss of accuracy." },
+    { q: "Write a simple Python program that uses a for loop to print each character in the word 'Egypt' on a separate line?", ans: 'for letter in "Egypt":\n    print(letter)' },
+    { q: "What is meant by a 'function' in programming? And why do programmers prefer using functions instead of writing repetitive code?", ans: "A function is a reusable block of code designed to perform a specific task. Programmers use functions to avoid code duplication, improve readability, and simplify maintenance." },
+    { q: "Follow the code and state the final output printed on the screen:\ndef add(a, b):\n    return a + b\nresult = add(4, 3)\nprint(result + 2)", ans: "Output: 9\n(Explanation: add(4, 3) returns 7, then 7 + 2 = 9)." },
+    { q: "Explain the fundamental difference between parameters and arguments when working with functions in Python?", ans: "• Parameters: Variable names listed inside the function definition parentheses.\n• Arguments: Actual values passed to the function when it is called." },
+    { q: "Is it possible to perform calculations or use conditional statements (if) within the function? Provide an example using code?", ans: 'Yes, functions can contain calculations and conditions:\ndef check_even(n):\n    if n % 2 == 0:\n        return "Even"\n    return "Odd"' },
+    { q: "Which keyword is used to define a new function in Python? Write the general syntax for defining a function that takes two parameters?", ans: 'Keyword: def\nSyntax:\ndef function_name(param1, param2):\n    # code block\n    return value' },
+    { q: "How do functions with parameters facilitate the process of debugging in large-scale programs?", ans: "They divide the program into small, independent modules, making it easy to isolate, test, and fix errors in a specific function without breaking the entire program." },
+    { q: "State two key rules or guidelines to consider when choosing a name for a function (function_name) in Python?", ans: "1. Must start with a letter or underscore (_) — cannot start with a number.\n2. Cannot contain spaces or be a Python reserved keyword (like if, def, for)." },
+    { q: "Follow the code and state the final output printed on the screen:\ndef multiply(a, b):\n    return a * b\nresult = multiply(5, 2)\nprint(result + 5)", ans: "Output: 15\n(Explanation: multiply(5, 2) returns 10, then 10 + 5 = 15)." },
+    { q: "What is the primary purpose of using the try keyword in Python?", ans: "To enclose a block of code that might cause a runtime error so Python can test it safely without crashing the program." },
+    { q: "Why is it sometimes recommended to combine a 'while True' loop with a try...except structure?", ans: "To keep asking the user repeatedly for input until they enter valid data without crashing the program." },
+    { q: "When is the code written inside an except block executed?", ans: "Only when an error (exception) occurs inside the preceding try block." },
+    { q: "What is the function of the 'break' statement when used inside a try block within a 'while True' loop?", ans: "It exits the infinite loop immediately once the input inside try succeeds without errors." },
+    { q: "What is the benefit of specifying the error type next to the 'except' keyword (except ValueError:)?", ans: "It allows the program to catch a specific error type and display a tailored, accurate error message to the user." },
+    { q: "In a try...except, if a user enters a valid integer within the 'try' section, will the code inside the 'except' be executed?", ans: "No, the except block is completely skipped when no error occurs in try." },
+    { q: "What is the purpose of using an 'except' block without specifying an error type?", ans: "It acts as a general (catch-all) handler for any unexpected error that was not caught by specific except blocks." },
+    { q: "Can a single program contain multiple 'except' blocks to handle different types of errors? Provide an example.", ans: 'Yes:\ntry:\n    x = 10 / int(input())\nexcept ValueError:\n    print("Invalid number")\nexcept ZeroDivisionError:\n    print("Cannot divide by zero")' },
+    { q: "Name two types of errors a user might cause when dividing two numbers in Python?", ans: "1. ZeroDivisionError (entering 0 as the denominator).\n2. ValueError (entering text instead of numbers)." },
+    { q: "Is it permissible to write an except block without a preceding try block in Python?", ans: "No, it causes a SyntaxError; every except block must follow a try block." },
+    { q: "Briefly explain the path the Python interpreter takes when an error occurs inside a try block?", ans: "Python immediately stops executing the remaining lines inside try and jumps directly to the matching except block." },
+    { q: "Can error handling be applied inside functions using try and except?", ans: "Yes, try and except can be placed inside functions to safely handle invalid arguments or operations." },
+    { q: "Why is the 'break' statement placed immediately after the line that reads valid input in code that uses 'while True' with 'try'?", ans: "Because if the input line succeeds without raising an exception, break exits the loop; if it fails, Python jumps to except before reaching break." },
+    { q: "Why is handling user input errors crucial in commercial applications and web programs?", ans: "To ensure a smooth user experience, prevent sudden application crashes, and protect data integrity and security." },
+    { q: "Suggest an appropriate message to include inside except for a program that asks the user to enter a numerical temperature?", ans: 'print("Invalid input! Please enter a valid numerical temperature.")' },
+    { q: "What is the expected result of the following code:\ntry:\n    num = int('abc')\nexcept:\n    print('Error!')", ans: "Output: Error!" },
+    { q: "What is the concept of prediction in artificial intelligence?", ans: "Using patterns learned from past (historical) data to estimate or forecast unknown future outcomes." },
+    { q: "Briefly compare traditional programming and an artificial intelligence model in terms of dependency and learning?", ans: "• Traditional Programming: Depends on manual human-written rules and does not learn from data.\n• AI Model: Depends on training data and automatically learns relationships to improve predictions." },
+    { q: "What is meant by the concept of traditional programming (rule-based programming)?", ans: "Writing explicit logical instructions and fixed rules (if/else, formulas) that tell the computer exactly how to process inputs into outputs." },
+    { q: "What are the two fundamental pillars upon which the prediction process in intelligent models relies?", ans: "1. Historical Data (Training Data).\n2. Pattern Recognition / Mathematical Model (learning relationships)." },
+    { q: "Name two of the most important characteristics of traditional programming?", ans: "1. Relies on fixed, explicit rules set by the programmer.\n2. Produces deterministic outputs and cannot adapt to new patterns without code changes." },
+    { q: "What is the primary benefit of using a linear model for prediction?", ans: "It is simple, fast, easy to interpret, and clearly shows the direct relationship between an input variable (x) and an output prediction (y)." },
+    { q: "What is the practical definition of an artificial intelligence model?", ans: "A mathematical/computational system trained on historical data to recognize patterns and predict outcomes for new, unseen inputs." },
+    { q: "Referring to the table of grades versus study hours (1 hour corresponds to 50 points, 2 hours to 60, and 3 hours to 70), what pattern can be observed?", ans: "Each additional hour of study increases the grade by 10 points, starting from a base score of 40 points (y = 10x + 40)." },
+    { q: "What is the simplest model used in artificial intelligence to map inputs to outputs, and what is its mathematical representation?", ans: "The Linear Regression Model, represented as: y = w * x + b" },
+    { q: "Why are artificial intelligence algorithms more flexible than traditional programming?", ans: "Because AI models can adapt and update their predictions when given new data without needing a programmer to rewrite the rules." },
+    { q: "In the linear equation y = w * x + b, what does each symbol (y, w, x, b) represent?", ans: "• y: Predicted output (dependent variable)\n• x: Input feature (independent variable)\n• w: Weight / slope (rate of change per unit of x)\n• b: Bias / constant term (base value when x = 0)" },
+    { q: "Why is relying on historical data an essential step before making any predictions?", ans: "Because the model needs past examples to discover patterns and calculate accurate values for weights (w) and bias (b)." },
+    { q: "In a model defined by y = 10x + 40, why does a student receive a score of 40 even when the number of study hours is zero?", ans: "Because when x = 0, y = 10(0) + 40 = 40, which represents the bias/base score (b = 40)." },
+    { q: "How does the role of a programmer differ when building an artificial intelligence model compared to traditional programming?", ans: "In traditional programming, the programmer writes exact step-by-step rules; in AI, the programmer prepares clean data, selects the model architecture, and trains it to discover rules automatically." },
+    { q: "What is the expected result of the following code if the number of study hours is x = 3, given:\ndef predict_grade(x):\n    w = 5\n    b = 10\n    y = w * x + b\n    return y", ans: "Output: 25\n(Calculation: y = 5 * 3 + 10 = 15 + 10 = 25)." },
+    { q: "What happens to an artificial intelligence model if it is deprived of historical and training data?", ans: "The model cannot learn any patterns, weights, or relationships, making it unable to make accurate predictions." }
+  ];
+
+  let revScore = 0;
+  let revMistakes = new Set();
+  let mistakesOnly = false;
+  let currentRevTab = 'tf';
+
+  function escapeHtml(text) {
+    return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function renderRevision() {
+    document.getElementById('section-tf').innerHTML = TF_DATA.map((item, i) => `
+      <div class="q-card" id="card-tf-${i}" data-search="${item.q.toLowerCase()}">
+        <div class="q-header"><span class="q-num">T/F #${i + 1}</span><div class="q-text">${item.q}</div></div>
+        <div class="options-grid" style="grid-template-columns: 1fr 1fr;">
+          <button class="opt-btn" onclick="checkRevTF(${i}, 'True', this)">✔ True (صح)</button>
+          <button class="opt-btn" onclick="checkRevTF(${i}, 'False', this)">✖ False (خطأ)</button>
+        </div>
+        <div class="feedback-box" id="fb-tf-${i}">${item.exp}</div>
+      </div>
+    `).join('');
+
+    const letters = ['A', 'B', 'C', 'D'];
+    document.getElementById('section-mcq').innerHTML = MCQ_DATA.map((item, i) => `
+      <div class="q-card" id="card-mcq-${i}" data-search="${(item.q + ' ' + (item.code || '')).toLowerCase()}">
+        <div class="q-header"><span class="q-num">MCQ #${i + 1}</span><div class="q-text">${item.q}</div></div>
+        ${item.code ? `<pre class="code-snippet">${escapeHtml(item.code)}</pre>` : ''}
+        <div class="options-grid">
+          ${item.opts.map((opt, idx) => `<button class="opt-btn" onclick="checkRevMCQ(${i}, ${idx}, this)"><strong>${letters[idx]})</strong> <span>${escapeHtml(opt)}</span></button>`).join('')}
+        </div>
+        <div class="feedback-box" id="fb-mcq-${i}">${item.exp}</div>
+      </div>
+    `).join('');
+
+    document.getElementById('section-essay').innerHTML = ESSAY_DATA.map((item, i) => `
+      <div class="q-card" id="card-essay-${i}" data-search="${(item.q + ' ' + item.ans).toLowerCase()}">
+        <div class="q-header"><span class="q-num">Q #${i + 1}</span><div class="q-text">${item.q}</div></div>
+        <button class="essay-toggle" onclick="toggleRevEssay(${i}, this)">👁️ Show Model Answer (إظهار الإجابة النموذجية)</button>
+        <div class="model-answer" id="ans-essay-${i}">${escapeHtml(item.ans)}</div>
+      </div>
+    `).join('');
+  }
+
+  function checkRevTF(idx, chosen, btn) {
+    const card = document.getElementById(`card-tf-${idx}`);
+    if (card.dataset.answered) return;
+    card.dataset.answered = "true";
+
+    const correct = TF_DATA[idx].ans;
+    const buttons = card.querySelectorAll('.opt-btn');
+    buttons.forEach(b => b.disabled = true);
+
+    const fb = document.getElementById(`fb-tf-${idx}`);
+    if (chosen === correct) {
+      btn.classList.add('opt-correct');
+      card.classList.add('correct');
+      fb.classList.add('show', 'fb-ok');
+      revScore++;
+    } else {
+      btn.classList.add('opt-wrong');
+      buttons.forEach(b => { if (b.innerText.includes(correct)) b.classList.add('opt-correct'); });
+      card.classList.add('wrong');
+      fb.classList.add('show', 'fb-err');
+      revMistakes.add(`card-tf-${idx}`);
+    }
+    updateRevStats();
+  }
+
+  function checkRevMCQ(idx, chosenIdx, btn) {
+    const card = document.getElementById(`card-mcq-${idx}`);
+    if (card.dataset.answered) return;
+    card.dataset.answered = "true";
+
+    const correctIdx = MCQ_DATA[idx].ans;
+    const buttons = card.querySelectorAll('.opt-btn');
+    buttons.forEach(b => b.disabled = true);
+
+    const fb = document.getElementById(`fb-mcq-${idx}`);
+    if (chosenIdx === correctIdx) {
+      btn.classList.add('opt-correct');
+      card.classList.add('correct');
+      fb.classList.add('show', 'fb-ok');
+      revScore++;
+    } else {
+      btn.classList.add('opt-wrong');
+      buttons[correctIdx].classList.add('opt-correct');
+      card.classList.add('wrong');
+      fb.classList.add('show', 'fb-err');
+      revMistakes.add(`card-mcq-${idx}`);
+    }
+    updateRevStats();
+  }
+
+  function toggleRevEssay(idx, btn) {
+    const ansDiv = document.getElementById(`ans-essay-${idx}`);
+    ansDiv.classList.toggle('show');
+    btn.innerText = ansDiv.classList.contains('show')
+      ? "🙈 Hide Model Answer (إخفاء الإجابة)"
+      : "👁️ Show Model Answer (إظهار الإجابة النموذجية)";
+  }
+
+  function switchRevTab(tab, btn) {
+    currentRevTab = tab;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    ['tf', 'mcq', 'essay'].forEach(id => {
+      document.getElementById(`section-${id}`).classList.toggle('hidden', id !== tab);
+    });
+    filterRevQuestions();
+  }
+
+  function updateRevStats() {
+    document.getElementById('scorePill').innerText = `🎯 Score: ${revScore} / 53`;
+    document.getElementById('mistakesPill').innerText = `❌ Mistakes: ${revMistakes.size}`;
+    document.getElementById('mistakesFilterBtn').innerText = mistakesOnly
+      ? "عرض كل الأسئلة"
+      : `عرض أخطائي فقط (${revMistakes.size})`;
+  }
+
+  function toggleMistakesOnly() {
+    mistakesOnly = !mistakesOnly;
+    updateRevStats();
+    filterRevQuestions();
+  }
+
+  function filterRevQuestions() {
+    const query = document.getElementById('searchInput').value.toLowerCase().trim();
+    const cards = document.getElementById(`section-${currentRevTab}`).querySelectorAll('.q-card');
+    cards.forEach(card => {
+      const matchesSearch = card.dataset.search.includes(query);
+      const matchesMistake = !mistakesOnly || revMistakes.has(card.id);
+      card.style.display = (matchesSearch && matchesMistake) ? 'block' : 'none';
+    });
+  }
+
+  function resetRevProgress() {
+    if (!confirm("هل تريد إعادة تصفير الدرجة والإجابات لبدء المراجعة من جديد؟")) return;
+    revScore = 0;
+    revMistakes.clear();
+    mistakesOnly = false;
+    updateRevStats();
+    renderRevision();
+  }
+
+  const urlParams = new URLSearchParams(window.location.search);
+  const pLesson = urlParams.get('lesson');
+  if (pLesson && LESSONS[pLesson]) document.getElementById('lessonSelect').value = pLesson;
+  if (urlParams.get('mode') === 'revision') switchPortalMode('revision');
+
+  renderRevision();
+</script>
+
+</body>
+</html>
